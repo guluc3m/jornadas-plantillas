@@ -1,0 +1,133 @@
+# Plantilla en Typst
+
+Esta carpeta contiene una adaptación a [Typst](https://typst.app/) de la
+plantilla de LaTeX de las Jornadas Técnicas del GUL, usando
+[Touying](https://github.com/touying-typ/touying) para la gestión de
+diapositivas.
+
+El tema es una traducción del tema `Simple` de Beamer incluido en
+[`../latex/beamerthemesimple.sty`](../latex/beamerthemesimple.sty),
+originalmente creado por Facundo Muñoz:
+<https://github.com/famuvie/beamerthemesimple>.
+
+## Qué se proporciona
+
+- `gul-theme.typ`: el tema de Touying que da forma a las presentaciones
+  (el equivalente a `beamerthemesimple.sty`).
+- `presentacion.typ`: la plantilla que deben usar los ponentes.
+- `demo.typ`: un documento de ejemplo que muestra la sintaxis básica para
+  crear diapositivas.
+- `demo.pdf`: el PDF generado a partir de `demo.typ`.
+- `img/logo1.png`: el logo del GUL. Puedes usar este directorio para las
+  imágenes de tu presentación.
+
+Para preparar tu presentación tan solo necesitas `gul-theme.typ`,
+`presentacion.typ` (puedes renombrarlo) y `img/logo1.png`.
+
+## Requerimientos
+
+- [Typst](https://typst.app/) 0.15 o superior. La plantilla se ha probado con
+  Typst 0.15.1.
+- El paquete [`touying`](https://typst.app/universe/package/touying) 0.6.1.
+  Typst lo descarga automáticamente la primera vez que compilas.
+
+## Cómo utilizar la plantilla
+
+Abre `presentacion.typ` y modifica los datos de la portada:
+
+```typst
+#show: gul-theme.with(
+  title: [Tu título],
+  subtitle: [Tu subtítulo],
+  author: [Tu nombre],
+  author-twitter: "TuTwitter",
+  institution: [#edicion Jornadas Técnicas del GUL],
+  date: fecha,
+  logo: "img/logo1.png",
+)
+```
+
+Después, escribe tus diapositivas usando encabezados:
+
+- `= Sección` crea una sección que aparecerá en la tabla de contenidos.
+- `== Título de la diapositiva` crea una nueva diapositiva con ese título.
+- El contenido que escribas debajo del encabezado es el cuerpo de la
+  diapositiva.
+
+```typst
+= Introducción
+
+== Primera diapositiva
+
+Esto es un párrafo normal.
+
+- Un elemento de una lista
+- Otro elemento
+
+== Segunda diapositiva
+
+#gul-block[Título del bloque][
+  Contenido del bloque.
+]
+```
+
+La portada se genera con `#title-slide()` y la tabla de contenidos con
+`#outline-slide()`:
+
+```typst
+#title-slide()
+#outline-slide()
+```
+
+## Compilar la presentación
+
+Desde esta carpeta:
+
+```console
+$ typst compile presentacion.typ
+```
+
+El PDF se generará junto al fichero fuente con el nombre
+`presentacion.pdf`. También puedes usar `typst watch presentacion.typ` para
+que se recompile automáticamente cada vez que guardes cambios.
+
+Para generar la demo:
+
+```console
+$ typst compile demo.typ
+```
+
+## Formato y opciones
+
+- La plantilla usa por defecto una relación de aspecto 4:3, igual que la
+  versión de LaTeX. Para usar 16:9, añade `aspect-ratio: "16-9"` a la llamada
+  de `gul-theme.with(...)`.
+- Puedes cambiar el título corto que aparece en el pie de página con
+  `short-title: [Otro título]`.
+- Para añadir una marca de agua opcional, pasa una imagen al tema:
+
+  ```typst
+  #show: gul-theme.with(
+    // ...
+    watermark: image("img/logo1.png", height: 8cm),
+  )
+  ```
+
+- Para escribir código, usa bloques de código normales de Typst:
+
+  ````typst
+  ```python
+  for i in range(1, 5):
+    print(i)
+  ```
+  ````
+
+  El tema desactiva el resaltado de sintaxis para que el código se vea igual
+  que en la plantilla de LaTeX.
+
+## Diferencias con la versión de LaTeX
+
+La estructura es equivalente, pero en Typst cada diapositiva se crea con un
+encabezado de nivel 2 (`==`), no con un entorno `frame`. Por eso la tabla de
+contenidos muestra los títulos de las diapositivas directamente, en lugar de
+agruparlos en subsecciones como hacía `\subsection` en LaTeX.

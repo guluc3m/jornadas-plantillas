@@ -1,0 +1,34 @@
+#import "gul-theme.typ": *
+
+// Edición y fecha de las Jornadas
+#let edicion = "XXXV"
+#let fecha = "Abril 2023"
+
+#show: gul-theme.with(
+  title: [Tu título], // Título de la presentación
+  subtitle: [Tu subtítulo], // Subtítulo (puedes dejarlo vacío con [])
+  author: [Tu nombre], // Autor o autores de la presentación
+  author-twitter: "TuTwitter", // Tu usuario de Twitter (sin la @)
+  institution: [#edicion Jornadas Técnicas del GUL], // No lo cambies
+  date: fecha, // Fecha de las Jornadas
+  logo: "img/logo1.png", // No lo cambies
+)
+
+// Portada (no tocar)
+#title-slide()
+
+// ---------------------------------------------------------------------------
+// La presentación empieza aquí. Puedes dejar la primera diapositiva tal cual
+// o sustituirla por tu propio contenido.
+// ---------------------------------------------------------------------------
+
+// Tabla de contenidos (puedes eliminar esta línea si no la quieres)
+#outline-slide()
+
+// Cada título de nivel 2 (`==`) crea una diapositiva. Los títulos de nivel 1
+// (`=`) crean secciones que aparecen en la tabla de contenidos.
+= Sección
+
+== Primera diapositiva
+
+// Escribe aquí el contenido de tu presentación.
