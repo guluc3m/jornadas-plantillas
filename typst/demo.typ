@@ -1,15 +1,14 @@
 #import "jornadas-theme.typ": *
 
 #show: jornadas-theme.with(
-  title: [Demo],
+  title: [Presenteando en Typst],
   subtitle: [
-    Basada en la demo de introducción a Beamer de ShareLaTeX.com \
-    y el tema Simple por Facundo Muñoz
+    Las mejores transparencias de la historia
   ],
   author: [GUL],
   twitter: "guluc3m",
-  institution: [XXXV Jornadas Técnicas del GUL],
-  date: [Abril 2023],
+  institution: [XXXVI Jornadas Técnicas del GUL],
+  date: [Febrero 2027],
   logo: "img/logo1.png",
 )
 
