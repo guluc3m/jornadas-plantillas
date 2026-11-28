@@ -7,7 +7,7 @@
     y el tema Simple por Facundo Muñoz
   ],
   author: [GUL],
-  author-twitter: "guluc3m",
+  twitter: "guluc3m",
   institution: [XXXV Jornadas Técnicas del GUL],
   date: [Abril 2023],
   logo: "img/logo1.png",

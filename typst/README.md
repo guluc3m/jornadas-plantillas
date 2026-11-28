@@ -40,7 +40,7 @@ Abre `presentacion.typ` y modifica los datos de la portada:
   title: [Tu título],
   subtitle: [Tu subtítulo],
   author: [Tu nombre],
-  author-twitter: "TuTwitter",
+  twitter: "TuTwitter",
   institution: [#edicion Jornadas Técnicas del GUL],
   date: fecha,
   logo: "img/logo1.png",
@@ -49,7 +49,8 @@ Abre `presentacion.typ` y modifica los datos de la portada:
 
 Después, escribe tus diapositivas usando encabezados:
 
-- `= Sección` crea una sección que aparecerá en la tabla de contenidos.
+- `= Sección` crea una diapositiva de sección y añade la sección a la tabla
+  de contenidos.
 - `== Título de la diapositiva` crea una nueva diapositiva con ese título.
 - El contenido que escribas debajo del encabezado es el cuerpo de la
   diapositiva.
@@ -104,6 +105,16 @@ $ typst compile demo.typ
   de `jornadas-theme.with(...)`.
 - Puedes cambiar el título corto que aparece en el pie de página con
   `short-title: [Otro título]`.
+- Puedes cambiar la fuente del texto normal y la de los bloques de código:
+
+  ```typst
+  #show: jornadas-theme.with(
+    // ...
+    text-font: "Libertinus Serif",
+    code-font: "Liberation Mono",
+  )
+  ```
+
 - Para añadir una marca de agua opcional, pasa una imagen al tema:
 
   ```typst
@@ -125,9 +136,26 @@ $ typst compile demo.typ
   El tema desactiva el resaltado de sintaxis para que el código se vea igual
   que en la plantilla de LaTeX.
 
+## Personalización avanzada
+
+Las opciones anteriores cubren el uso habitual de la plantilla. Si necesitas
+ajustar alguna configuración de Touying, puedes pasarla en `extra-configs`.
+Se aplica al final, por lo que tiene prioridad sobre la configuración del tema:
+
+```typst
+#show: jornadas-theme.with(
+  // ...
+  extra-configs: (
+    config-colors(primary: blue),
+  ),
+)
+```
+
 ## Diferencias con la versión de LaTeX
 
 La estructura es equivalente, pero en Typst cada diapositiva se crea con un
-encabezado de nivel 2 (`==`), no con un entorno `frame`. Por eso la tabla de
-contenidos muestra los títulos de las diapositivas directamente, en lugar de
-agruparlos en subsecciones como hacía `\subsection` en LaTeX.
+encabezado de nivel 2 (`==`), no con un entorno `frame`. Además, cada sección
+(`=`) genera una diapositiva divisoria centrada, algo que no hacía `\section`
+en LaTeX. Por eso la tabla de contenidos muestra los títulos de las
+diapositivas directamente, en lugar de agruparlos en subsecciones como hacía
+`\subsection` en LaTeX.
