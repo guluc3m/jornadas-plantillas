@@ -271,6 +271,8 @@
   } else {
     place(center + horizon, obj-fade(watermark, opacity: 3%))
   }
+  // El pie ocupa el ancho completo y queda pegado al borde inferior.
+  let bottom-margin = footer-gen-height + margin * 0.6
 
   show: touying-slides.with(
     config-page(
@@ -278,12 +280,12 @@
       margin: (
         x: margin,
         top: margin,
-        bottom: footer-gen-height + margin * 0.6,
+        bottom: bottom-margin,
       ),
       fill: white,
       background: background,
       footer: self => footer-gen(self),
-      footer-descent: 0pt,
+      footer-descent: bottom-margin - footer-gen-height,
     ),
     config-common(
       slide-fn: slide,

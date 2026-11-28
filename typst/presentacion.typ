@@ -1,10 +1,10 @@
-#import "gul-theme.typ": *
+#import "jornadas-theme.typ": *
 
 // Edición y fecha de las Jornadas
 #let edicion = "XXXV"
 #let fecha = "Abril 2023"
 
-#show: gul-theme.with(
+#show: jornadas-theme.with(
   title: [Tu título], // Título de la presentación
   subtitle: [Tu subtítulo], // Subtítulo (puedes dejarlo vacío con [])
   author: [Tu nombre], // Autor o autores de la presentación

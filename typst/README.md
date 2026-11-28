@@ -12,7 +12,7 @@ originalmente creado por Facundo Muñoz:
 
 ## Qué se proporciona
 
-- `gul-theme.typ`: el tema de Touying que da forma a las presentaciones
+- `jornadas-theme.typ`: el tema de Touying que da forma a las presentaciones
   (el equivalente a `beamerthemesimple.sty`).
 - `presentacion.typ`: la plantilla que deben usar los ponentes.
 - `demo.typ`: un documento de ejemplo que muestra la sintaxis básica para
@@ -21,7 +21,7 @@ originalmente creado por Facundo Muñoz:
 - `img/logo1.png`: el logo del GUL. Puedes usar este directorio para las
   imágenes de tu presentación.
 
-Para preparar tu presentación tan solo necesitas `gul-theme.typ`,
+Para preparar tu presentación tan solo necesitas `jornadas-theme.typ`,
 `presentacion.typ` (puedes renombrarlo) y `img/logo1.png`.
 
 ## Requerimientos
@@ -36,7 +36,7 @@ Para preparar tu presentación tan solo necesitas `gul-theme.typ`,
 Abre `presentacion.typ` y modifica los datos de la portada:
 
 ```typst
-#show: gul-theme.with(
+#show: jornadas-theme.with(
   title: [Tu título],
   subtitle: [Tu subtítulo],
   author: [Tu nombre],
@@ -101,13 +101,13 @@ $ typst compile demo.typ
 
 - La plantilla usa por defecto una relación de aspecto 4:3, igual que la
   versión de LaTeX. Para usar 16:9, añade `aspect-ratio: "16-9"` a la llamada
-  de `gul-theme.with(...)`.
+  de `jornadas-theme.with(...)`.
 - Puedes cambiar el título corto que aparece en el pie de página con
   `short-title: [Otro título]`.
 - Para añadir una marca de agua opcional, pasa una imagen al tema:
 
   ```typst
-  #show: gul-theme.with(
+  #show: jornadas-theme.with(
     // ...
     watermark: image("img/logo1.png", height: 8cm),
   )
