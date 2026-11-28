@@ -1,6 +1,6 @@
-#import "gul-theme.typ": *
+#import "jornadas-theme.typ": *
 
-#show: gul-theme.with(
+#show: jornadas-theme.with(
   title: [Demo],
   subtitle: [
     Basada en la demo de introducción a Beamer de ShareLaTeX.com \

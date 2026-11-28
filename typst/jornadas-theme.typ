@@ -4,9 +4,11 @@
 // originalmente basado en el tema `Simple` de Facundo Muñoz:
 // https://github.com/famuvie/beamerthemesimple
 //
+// Jorge Saghin <zana@sdx14.net>
+//
 // Uso:
-//   #import "gul-theme.typ": *
-//   #show: gul-theme.with(
+//   #import "jornadas-theme.typ": *
+//   #show: jornadas-theme.with(
 //     title: [Mi charla],
 //     author: [Mi nombre],
 //     institution: [XXXV Jornadas Técnicas del GUL],
@@ -29,8 +31,8 @@
 
 // Medidas del tema
 #let gul-margin = 25pt
-#let gul-footer-height = 22pt
-#let gul-footer-size = 15pt
+#let footer-gen-height = 22pt
+#let footer-gen-size = 15pt
 #let gul-body-size = 24pt
 #let gul-title-size = 31.5pt
 
@@ -39,7 +41,7 @@
 // ---------------------------------------------------------------------------
 // Simula una imagen semitransparente sobre fondo blanco (Typst no permite
 // aplicar opacidad directamente a una imagen).
-#let gul-faded(content, opacity: 30%) = context {
+#let obj-fade(content, opacity: 30%) = context {
   let size = measure(content)
   box(width: size.width, height: size.height, {
     content
@@ -57,18 +59,18 @@
 // ---------------------------------------------------------------------------
 // Pie de página
 // ---------------------------------------------------------------------------
-#let gul-footer(self) = {
+#let footer-gen(self) = {
   let info = self.info
   let short-title = if info.short-title == auto { info.title } else { info.short-title }
-  set text(size: gul-footer-size, fill: gul-light)
+  set text(size: footer-gen-size, fill: gul-light)
   block(
     width: 100%,
-    height: gul-footer-height,
+    height: footer-gen-height,
     fill: gul-logo-gray,
     {
       grid(
         columns: (4.3%, 36.7%, 49%, 10%),
-        rows: (gul-footer-height,),
+        rows: (footer-gen-height,),
         inset: 0pt,
         align: (
           left + horizon,
@@ -81,7 +83,7 @@
           width: 100%,
           height: 100%,
           clip: true,
-          align(center + horizon, image(info.logo, height: gul-footer-height + 1pt)),
+          align(center + horizon, image(info.logo, height: footer-gen-height + 1pt)),
         ),
         // Nombre de las jornadas
         block(width: 100%, height: 100%, align(center + horizon, info.institution)),
@@ -174,7 +176,7 @@
       // Logo de fondo, semitransparente
       place(
         center + horizon,
-        gul-faded(image(info.logo, height: size.height * 72%, width: auto), opacity: 30%),
+        obj-fade(image(info.logo, height: size.height * 72%, width: auto), opacity: 30%),
       )
       // Texto de la portada
       block(
@@ -248,7 +250,7 @@
 // ---------------------------------------------------------------------------
 // Tema
 // ---------------------------------------------------------------------------
-#let gul-theme(
+#let jornadas-theme(
   aspect-ratio: "4-3",
   title: none,
   short-title: auto,
@@ -267,7 +269,7 @@
   let background = if watermark == none {
     none
   } else {
-    place(center + horizon, gul-faded(watermark, opacity: 3%))
+    place(center + horizon, obj-fade(watermark, opacity: 3%))
   }
 
   show: touying-slides.with(
@@ -276,11 +278,11 @@
       margin: (
         x: margin,
         top: margin,
-        bottom: gul-footer-height + margin * 0.6,
+        bottom: footer-gen-height + margin * 0.6,
       ),
       fill: white,
       background: background,
-      footer: self => gul-footer(self),
+      footer: self => footer-gen(self),
       footer-descent: 0pt,
     ),
     config-common(
