@@ -82,12 +82,12 @@
           center + horizon,
           right + horizon,
         ),
-        // Logo del GUL
+        // Logo del GUL, pegado al borde izquierdo
         box(
           width: 100%,
           height: 100%,
           clip: true,
-          align(center + horizon, image(info.logo, height: footer-gen-height + 1pt)),
+          align(left + horizon, image(info.logo, height: footer-gen-height + 1pt)),
         ),
         // Nombre de las jornadas
         block(width: 100%, height: 100%, align(center + horizon, info.institution)),
