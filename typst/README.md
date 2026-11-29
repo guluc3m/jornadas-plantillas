@@ -31,7 +31,10 @@ Para preparar tu presentación tan solo necesitas `jornadas-theme.typ`,
 - [Typst](https://typst.app/) 0.15 o superior. La plantilla se ha probado con
   Typst 0.15.1.
 - El paquete [`touying`](https://typst.app/universe/package/touying) 0.6.1.
-  Typst lo descarga automáticamente la primera vez que compilas.
+- El paquete [`codly`](https://typst.app/universe/package/codly) 2.0.0 para
+  los bloques de código.
+
+Typst descarga los paquetes automáticamente la primera vez que compilas.
 
 ## Cómo utilizar la plantilla
 
@@ -154,8 +157,8 @@ $ typst compile demo.typ
   ```
   ````
 
-  El tema desactiva el resaltado de sintaxis para que el código se vea igual
-  que en la plantilla de LaTeX.
+  El tema usa [Codly](https://typst.app/universe/package/codly) para los
+  listados: resaltado de sintaxis, números de línea y etiqueta del lenguaje.
 
 ## Personalización avanzada
 

@@ -20,6 +20,7 @@
 //   Contenido...
 
 #import "@preview/touying:0.6.1": *
+#import "@preview/codly:2.0.0" as codly
 
 // ---------------------------------------------------------------------------
 // Paleta de colores (la misma que usa la plantilla de LaTeX)
@@ -320,12 +321,11 @@
   )
 
   // Código
-  set raw(block: true, theme: none)
-  show raw.where(block: true): it => block(
-    width: 100%,
-    inset: (x: 0.5em, y: 0.3em),
-    text(font: code-font, size: 0.8em, it),
-  )
+  show: codly.theme("clean", accent: gul-dark)
+  show raw.where(block: true): it => {
+    set text(font: code-font, size: 0.8em)
+    codly.new(it)
+  }
 
   // Énfasis y enlaces
   show strong: it => text(weight: "bold", fill: gul-dark, it)
