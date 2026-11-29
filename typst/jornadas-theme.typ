@@ -355,7 +355,7 @@
 /// - title (content): Título de la presentación.
 /// - short-title (content, auto): Título corto para el pie. Por defecto, el título.
 /// - subtitle (content): Subtítulo de la portada.
-/// - author (content): Autor o autores.
+/// - author (content, array): Autor o autores de la presentación.
 /// - socials (content, str): Redes sociales que aparecen en la portada.
 /// - institution (content): Nombre de las jornadas.
 /// - date (content): Fecha de las jornadas.
@@ -394,6 +394,9 @@
   } else {
     place(center + horizon, obj-fade(watermark, opacity: 3%))
   }
+  // Acepta un autor o una lista de autores.
+  let author-content = if type(author) == array { author.join(", ") } else { author }
+
   // Geometría de la página: el contenido termina antes del pie y el pie
   // ocupa el ancho completo, pegado al borde inferior.
   let bottom-margin = footer-gen-height + margin * 0.6
@@ -445,7 +448,7 @@
     title: title,
     short-title: short-title,
     subtitle: subtitle,
-    author: author,
+    author: author-content,
     date: date,
     institution: institution,
     footer-logo: footer-logo,

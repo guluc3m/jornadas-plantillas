@@ -62,6 +62,12 @@ mostrar un enlace:
 socials: link("https://twitter.com/TuUsuario")[@TuUsuario],
 ```
 
+Para varios autores, pasa una lista:
+
+```typst
+author: ([Nombre 1], [Nombre 2]),
+```
+
 Después, escribe tus diapositivas usando encabezados:
 
 - `= Sección` crea una diapositiva de sección y añade la sección a la tabla

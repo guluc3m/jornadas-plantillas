@@ -11,7 +11,7 @@
 #show: jornadas-theme.with(
   title: [Tu título], // Título de la presentación
   subtitle: [Tu subtítulo], // Subtítulo (puedes dejarlo vacío con [])
-  author: [Tu nombre], // Autor o autores de la presentación
+  author: [Tu nombre], // Uno o varios autores: [Nombre] o ([Nombre 1], [Nombre 2])
   socials: "@TuUsuario", // Tus redes sociales (texto o enlace)
   institution: [#edicion Jornadas Técnicas del GUL],  
   date: fecha, // Fecha de las Jornadas
