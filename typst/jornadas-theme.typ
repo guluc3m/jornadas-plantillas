@@ -82,13 +82,15 @@
           center + horizon,
           right + horizon,
         ),
-        // Logo del GUL, pegado al borde izquierdo
-        box(
-          width: 100%,
-          height: 100%,
-          clip: true,
-          align(left + horizon, image(info.logo, height: footer-gen-height + 1pt)),
-        ),
+        // Logo del pie, pegado al borde izquierdo
+        if info.footer-logo != none {
+          box(
+            width: 100%,
+            height: 100%,
+            clip: true,
+            align(left + horizon, image(info.footer-logo, height: footer-gen-height + 1pt)),
+          )
+        },
         // Nombre de las jornadas
         block(width: 100%, height: 100%, align(center + horizon, info.institution)),
         // Título corto de la presentación
@@ -215,10 +217,12 @@
     set text(size: gul-body-size)
     layout(size => {
       // Logo de fondo, semitransparente
-      place(
-        center + horizon,
-        obj-fade(image(info.logo, height: size.height * 72%, width: auto), opacity: 30%),
-      )
+      if info.background-logo != none {
+        place(
+          center + horizon,
+          obj-fade(image(info.background-logo, height: size.height * 72%, width: auto), opacity: 30%),
+        )
+      }
       // Texto de la portada
       block(
         width: size.width,
@@ -358,7 +362,8 @@
 /// - institution (content): Nombre de las jornadas.
 /// - date (content): Fecha de las jornadas.
 /// - url (str): Dirección web que aparece en la portada.
-/// - logo (path): Imagen del logo.
+/// - footer-logo (path): Imagen del logo del pie de página.
+/// - background-logo (path): Imagen del logo de fondo de la portada.
 /// - watermark (content): Marca de agua opcional.
 /// - margin (length): Margen interior del contenido.
 /// - text-font (str): Fuente del texto normal.
@@ -374,7 +379,8 @@
   institution: none,
   date: none,
   url: "gul.uc3m.es",
-  logo: "img/logo1.png",
+  footer-logo: none,
+  background-logo: none,
   watermark: none,
   margin: gul-margin,
   text-font: gul-text-font,
@@ -444,7 +450,8 @@
     author: author,
     date: date,
     institution: institution,
-    logo: logo,
+    footer-logo: footer-logo,
+    background-logo: background-logo,
     twitter: twitter,
     url: url,
   )

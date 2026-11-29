@@ -1,5 +1,9 @@
 #import "jornadas-theme.typ": *
 
+// Logos usados en toda la presentación
+#let footer-logo = "img/gul-logo-tr.png"
+#let background-logo = "img/gul-logo.svg"
+
 #show: jornadas-theme.with(
   title: [Presenteando en Typst],
   subtitle: [
@@ -9,7 +13,8 @@
   twitter: "guluc3m",
   institution: [XXXVI Jornadas Técnicas del GUL],
   date: [Febrero 2027],
-  logo: "img/logo1.png",
+  footer-logo: footer-logo,
+  background-logo: background-logo,
 )
 
 #title-slide()
@@ -69,7 +74,7 @@ incididunt ut labore et dolore magna aliqua.
 
 == Imágenes
 #figure(
-  image("img/logo1.png", width: 28%),
+  image(background-logo, width: 28%),
   caption: [Logo del GUL],
   numbering: none,
 )
@@ -100,7 +105,7 @@ incididunt ut labore et dolore magna aliqua.
   gutter: 2.5em,
   align: horizon,
   figure(
-    image("img/logo1.png", width: 55%),
+    image(background-logo, width: 55%),
     caption: [Logo del GUL],
     numbering: none,
   ),

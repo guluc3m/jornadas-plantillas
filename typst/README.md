@@ -18,11 +18,13 @@ originalmente creado por Facundo Muñoz:
 - `demo.typ`: un documento de ejemplo que muestra la sintaxis básica para
   crear diapositivas.
 - `demo.pdf`: el PDF generado a partir de `demo.typ`.
-- `img/logo1.png`: el logo del GUL. Puedes usar este directorio para las
-  imágenes de tu presentación.
+- `img/gul-logo-tr.png`: logo con fondo transparente para el pie de página.
+- `img/gul-logo.svg`: logo para la portada y el fondo. Puedes usar este
+  directorio para las imágenes de tu presentación.
 
 Para preparar tu presentación tan solo necesitas `jornadas-theme.typ`,
-`presentacion.typ` (puedes renombrarlo) y `img/logo1.png`.
+`presentacion.typ` (puedes renombrarlo), `img/gul-logo-tr.png` y
+`img/gul-logo.svg`.
 
 ## Requerimientos
 
@@ -33,9 +35,14 @@ Para preparar tu presentación tan solo necesitas `jornadas-theme.typ`,
 
 ## Cómo utilizar la plantilla
 
-Abre `presentacion.typ` y modifica los datos de la portada:
+Abre `presentacion.typ` y modifica los datos de la portada. Los logos se
+definen una sola vez y se reutilizan en toda la presentación: el PNG
+transparente para el pie y el SVG para la portada y el fondo.
 
 ```typst
+#let footer-logo = "img/gul-logo-tr.png"
+#let background-logo = "img/gul-logo.svg"
+
 #show: jornadas-theme.with(
   title: [Tu título],
   subtitle: [Tu subtítulo],
@@ -43,7 +50,8 @@ Abre `presentacion.typ` y modifica los datos de la portada:
   twitter: "TuTwitter",
   institution: [#edicion Jornadas Técnicas del GUL],
   date: fecha,
-  logo: "img/logo1.png",
+  footer-logo: footer-logo,
+  background-logo: background-logo,
 )
 ```
 
@@ -120,7 +128,7 @@ $ typst compile demo.typ
   ```typst
   #show: jornadas-theme.with(
     // ...
-    watermark: image("img/logo1.png", height: 8cm),
+    watermark: image(background-logo, height: 8cm),
   )
   ```
 

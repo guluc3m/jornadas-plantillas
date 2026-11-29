@@ -4,6 +4,10 @@
 #let edicion = "XXXV"
 #let fecha = "Abril 2023"
 
+// Logos usados en toda la presentación
+#let footer-logo = "img/gul-logo-tr.png"
+#let background-logo = "img/gul-logo.svg"
+
 #show: jornadas-theme.with(
   title: [Tu título], // Título de la presentación
   subtitle: [Tu subtítulo], // Subtítulo (puedes dejarlo vacío con [])
@@ -11,7 +15,8 @@
   twitter: "TuTwitter", // Tu usuario de Twitter (sin la @)
   institution: [#edicion Jornadas Técnicas del GUL], // No lo cambies
   date: fecha, // Fecha de las Jornadas
-  logo: "img/logo1.png", // No lo cambies
+  footer-logo: footer-logo,
+  background-logo: background-logo,
 )
 
 // Portada (no tocar)
