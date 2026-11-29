@@ -12,8 +12,8 @@
   title: [Tu título], // Título de la presentación
   subtitle: [Tu subtítulo], // Subtítulo (puedes dejarlo vacío con [])
   author: [Tu nombre], // Autor o autores de la presentación
-  twitter: "TuTwitter", // Tu usuario de Twitter (sin la @)
-  institution: [#edicion Jornadas Técnicas del GUL], // No lo cambies
+  socials: "@TuUsuario", // Tus redes sociales (texto o enlace)
+  institution: [#edicion Jornadas Técnicas del GUL],  
   date: fecha, // Fecha de las Jornadas
   footer-logo: footer-logo,
   background-logo: background-logo,

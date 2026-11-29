@@ -47,12 +47,19 @@ transparente para el pie y el SVG para la portada y el fondo.
   title: [Tu título],
   subtitle: [Tu subtítulo],
   author: [Tu nombre],
-  twitter: "TuTwitter",
+  socials: "@TuUsuario",
   institution: [#edicion Jornadas Técnicas del GUL],
   date: fecha,
   footer-logo: footer-logo,
   background-logo: background-logo,
 )
+```
+
+`socials` admite texto o cualquier contenido de Typst. Por ejemplo, para
+mostrar un enlace:
+
+```typst
+socials: link("https://twitter.com/TuUsuario")[@TuUsuario],
 ```
 
 Después, escribe tus diapositivas usando encabezados:

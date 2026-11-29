@@ -240,10 +240,8 @@
             text(fill: gul-normal, info.author)
             linebreak()
           }
-          if info.twitter != none and info.twitter != "" {
-            link("https://twitter.com/" + info.twitter)[
-              #text(fill: gul-normal)[@#info.twitter]
-            ]
+          if info.socials != none and info.socials != [] {
+            text(fill: gul-normal, info.socials)
             linebreak()
           }
           v(0.6em)
@@ -358,7 +356,7 @@
 /// - short-title (content, auto): Título corto para el pie. Por defecto, el título.
 /// - subtitle (content): Subtítulo de la portada.
 /// - author (content): Autor o autores.
-/// - twitter (str): Usuario de Twitter sin la `@`.
+/// - socials (content, str): Redes sociales que aparecen en la portada.
 /// - institution (content): Nombre de las jornadas.
 /// - date (content): Fecha de las jornadas.
 /// - url (str): Dirección web que aparece en la portada.
@@ -375,7 +373,7 @@
   short-title: auto,
   subtitle: none,
   author: none,
-  twitter: none,
+  socials: none,
   institution: none,
   date: none,
   url: "gul.uc3m.es",
@@ -452,7 +450,7 @@
     institution: institution,
     footer-logo: footer-logo,
     background-logo: background-logo,
-    twitter: twitter,
+    socials: socials,
     url: url,
   )
 

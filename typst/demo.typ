@@ -10,7 +10,7 @@
     Las mejores transparencias de la historia
   ],
   author: [GUL],
-  twitter: "guluc3m",
+  socials: link("https://twitter.com/guluc3m")[\@guluc3m],
   institution: [XXXVI Jornadas Técnicas del GUL],
   date: [Febrero 2027],
   footer-logo: footer-logo,
