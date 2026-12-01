@@ -117,6 +117,10 @@ Esto es un párrafo normal.
 #gul-block[Título del bloque][
   Contenido del bloque.
 ]
+
+#gul-block(subtitle: [Subtítulo opcional])[Título del bloque][
+  Contenido del bloque con subtítulo.
+]
 ```
 
 La portada se genera con `#title-slide()` y la tabla de contenidos con

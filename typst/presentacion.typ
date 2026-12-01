@@ -8,6 +8,10 @@
 #let footer-logo = "img/gul-logo-tr.png"
 #let background-logo = "img/gul-logo.svg"
 
+// URL con los recursos a enlazar en la presentacion
+#let url_recursos = "https://github.com/guluc3m/jornadas-plantillas"
+
+
 #show: jornadas-theme.with(
   title: [Tu título], // Título de la presentación
   subtitle: [Tu subtítulo], // Subtítulo (puedes dejarlo vacío con [])
@@ -26,6 +30,17 @@
 // La presentación empieza aquí. Puedes dejar la primera diapositiva tal cual
 // o sustituirla por tu propio contenido.
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// QR con las transparencias o algún recurso a enlazar
+// ---------------------------------------------------------------------------
+#gul-block(subtitle: link(url_recursos))[Transparencias][
+  #align(center, tiaoma.qrcode(
+    url_recursos,
+    fill: cmyk(0%, 0%, 0%, 100%),
+    width: 8cm,
+  ))
+]
 
 // Tabla de contenidos (puedes eliminar esta línea si no la quieres)
 #outline-slide()

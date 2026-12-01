@@ -1,8 +1,12 @@
 #import "jornadas-theme.typ": *
+#import "@preview/tiaoma:0.4.0"
 
 // Logos usados en toda la presentación
 #let footer-logo = "img/gul-logo-tr.png"
 #let background-logo = "img/gul-logo.svg"
+
+// URL con los recursos a enlazar en la presentacion
+#let url_recursos = "https://github.com/guluc3m/jornadas-plantillas"
 
 #show: jornadas-theme.with(
   title: [Presenteando en Typst],
@@ -18,6 +22,17 @@
 )
 
 #title-slide()
+
+// ---------------------------------------------------------------------------
+// QR con las transparencias o algún recurso a enlazar
+// ---------------------------------------------------------------------------
+#gul-block(subtitle: link(url_recursos))[Transparencias][
+  #align(center, tiaoma.qrcode(
+    url_recursos,
+    fill: cmyk(0%, 0%, 0%, 100%),
+    width: 8cm,
+  ))
+]
 
 // ---------------------------------------------------------------------------
 // Tabla de contenidos
@@ -117,4 +132,44 @@ incididunt ut labore et dolore magna aliqua.
       print("The for loop is over")
     ```
   ],
+)
+
+== Gráficas
+
+// Taken from the thesis template, see:
+// https://github.com/guluc3m/uc3m-thesis-typst/blob/main/template/report.typ
+
+#import "@preview/lilaq:0.6.0" as lq
+
+#let x = lq.linspace(0, 20)
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 2cm,
+  align: center,
+  lq.diagram(
+    lq.plot(x, x => calc.sin(x + 0.541)),
+    width: 7cm,
+    height: 4cm,
+  ),
+  lq.diagram(
+    lq.plot(
+      (3, 6, 10, 16),
+      (5, 3, 4, 2),
+      mark: "o",
+      color: red,
+    ),
+  ),
+)
+
+
+#lq.diagram(
+  xaxis: (
+    ticks: ("Apples", "Bananas", "Kiwis", "Mangos", "Papayas")
+      .map(rotate.with(-45deg, reflow: true))
+      .map(align.with(right))
+      .enumerate(),
+    subticks: none,
+  ),
+  lq.bar(range(5), (5, 3, 4, 2, 1)),
 )

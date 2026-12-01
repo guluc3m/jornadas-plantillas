@@ -278,9 +278,10 @@
 // ---------------------------------------------------------------------------
 // Bloques
 // ---------------------------------------------------------------------------
+// #gul-block(subtitle: [Subtítulo])[Título][Contenido del bloque]
 // #gul-block[Un título opcional][Contenido del bloque]
 // #gul-block[Contenido del bloque sin título]
-#let gul-block(..args) = {
+#let gul-block(subtitle: none, ..args) = {
   let args = args.pos()
   let title = if args.len() > 1 { args.first() } else { none }
   let body = args.last()
@@ -295,7 +296,13 @@
       set text(fill: gul-normal)
       if title != none and title != [] {
         text(weight: "bold", fill: gul-dark, title)
-        v(0.35em)
+        v(0.25em)
+      }
+      if subtitle != none and subtitle != [] {
+        text(size: 0.8em, fill: gul-normal, subtitle)
+        v(0.55em)
+      } else if title != none and title != [] {
+        v(0.1em)
       }
       body
     },
