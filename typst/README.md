@@ -36,6 +36,29 @@ Para preparar tu presentación tan solo necesitas `jornadas-theme.typ`,
 
 Typst descarga los paquetes automáticamente la primera vez que compilas.
 
+## Fuentes
+
+El tema usa `CMU Sans Serif` para el texto y `DejaVu Sans Mono` para el código.
+Para que la presentación se vea como la plantilla de LaTeX, instala la familia
+CMU (Computer Modern Unicode):
+
+<https://www.1001fonts.com/cmu-font.html>
+
+Después puedes elegir la variante concreta con `text-font` y `code-font`, por
+ejemplo:
+
+```typst
+#show: jornadas-theme.with(
+  // ...
+  text-font: "CMU Sans Serif",
+  code-font: "CMU Typewriter Text",
+)
+```
+
+Si alguna de las fuentes indicadas no está instalada, el tema usa
+automáticamente las fuentes por defecto de Typst: `Libertinus Serif` para el
+texto y `DejaVu Sans Mono` para el código.
+
 ## Cómo utilizar la plantilla
 
 Abre `presentacion.typ` y modifica los datos de la portada. Los logos se

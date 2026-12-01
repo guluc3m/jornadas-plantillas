@@ -41,6 +41,17 @@
 #let gul-text-font = "CMU Sans Serif"
 #let gul-code-font = "DejaVu Sans Mono"
 
+// Fuentes de reserva si las anteriores no están instaladas
+#let gul-fallback-font = "Libertinus Serif"
+#let gul-fallback-code-font = "DejaVu Sans Mono"
+
+// Devuelve una lista de fuentes con la fuente de reserva al final.
+#let with-font-fallback(font, fallback) = if type(font) == array {
+  font + (fallback,)
+} else {
+  (font, fallback)
+}
+
 // ---------------------------------------------------------------------------
 // Utilidades
 // ---------------------------------------------------------------------------
@@ -303,7 +314,12 @@
   code-font: gul-code-font,
 ) = {
   // Tipografía base
-  set text(font: text-font, size: gul-body-size, fill: gul-normal, lang: "es")
+  set text(
+    font: with-font-fallback(text-font, gul-fallback-font),
+    size: gul-body-size,
+    fill: gul-normal,
+    lang: "es",
+  )
   set par(justify: false, spacing: 1.1em)
 
   // Listas
@@ -323,7 +339,10 @@
   // Código
   show: codly.theme("clean", accent: gul-dark)
   show raw.where(block: true): it => {
-    set text(font: code-font, size: 0.8em)
+    set text(
+      font: with-font-fallback(code-font, gul-fallback-code-font),
+      size: 0.8em,
+    )
     codly.new(it)
   }
 
@@ -364,8 +383,8 @@
 /// - background-logo (path): Imagen del logo de fondo de la portada.
 /// - watermark (content): Marca de agua opcional.
 /// - margin (length): Margen interior del contenido.
-/// - text-font (str): Fuente del texto normal.
-/// - code-font (str): Fuente de los bloques de código.
+/// - text-font (str, array): Fuente del texto normal.
+/// - code-font (str, array): Fuente de los bloques de código.
 /// - extra-configs (array): Configuraciones de Touying que se aplican al final.
 #let jornadas-theme(
   aspect-ratio: "4-3",
