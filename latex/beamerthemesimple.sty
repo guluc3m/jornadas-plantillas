@@ -76,8 +76,8 @@
   \setbeamercovered{transparent}
   
   % customize title page
-  \def\twitter#1{\def\@twitter{\href{https://twitter.com/#1}{@#1}}}
-  \newcommand{\inserttwitter}{\@twitter}
+  \def\social#1#2{\def\@social{\href{#2}{@#1}}}
+  \newcommand{\insertsocial}{\@social}
   
   \def\titlecontent{
     \usebeamerfont{title}\usebeamercolor[destacado]{title}\inserttitle
@@ -87,7 +87,7 @@
     \bigskip
     \usebeamerfont{author}\usebeamercolor[normal]{author}\insertauthor
     \par
-    \usebeamerfont{author}\usebeamercolor[normal]{author}\inserttwitter
+    \usebeamerfont{author}\usebeamercolor[normal]{author}\insertsocial
     \par
     \bigskip
     \usebeamerfont{institute}\usebeamercolor[normal]{institute}\insertinstitute
